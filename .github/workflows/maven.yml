@@ -1,6 +1,6 @@
-name: Java CI with Maven
+name: Java CICD
 
-on:
+on: # TRIGGERS
   # push:
   #   branches: [ "main" ]
   # pull_request:
@@ -10,11 +10,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env: # Environment variables on this job
+      x: "DEPI"
     environment: dev
     steps:
-      - name: test
-        run: |
-          echo "${{vars.DEPI}}"
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Shallow clones should be disabled for a better experience with GitHub Actions
+      - name: Install
+    cancel-in-progress: true # if you want to cancel any in-progress runs of this workflow when a new run is triggered || false put in queue and wait for the previous run to finish
   test:
     needs: build
     runs-on: ubuntu-latest
